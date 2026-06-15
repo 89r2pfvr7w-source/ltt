@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线答题系统</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 模式选择首页 -->
+  <div id="home-screen" class="screen active">
+    <div class="home-wrapper">
+      <div class="home-top">
+        <h1>在线答题系统</h1>
+        <p class="subtitle">请选择考试模式</p>
+      </div>
+      <div class="mode-cards">
+        <div class="mode-card mode-card-english" data-mode="english">
+          <div class="mode-icon">📚</div>
+          <h2>英语单词考试</h2>
+          <p class="mode-desc">全部单项选择题，考查英语词汇释义与辨析</p>
+          <ul class="mode-meta">
+            <li><span id="english-count">—</span> 题</li>
+            <li>30 分钟</li>
+            <li>仅单选题</li>
+          </ul>
+          <button class="btn btn-primary btn-mode" data-mode="english">进入考试</button>
+        </div>
+        <div class="mode-card mode-card-fakao" data-mode="fakao">
+          <div class="mode-icon">⚖</div>
+          <h2>法考模拟答题</h2>
+          <p class="mode-desc">国家统一法律职业资格考试客观题模拟练习</p>
+          <ul class="mode-meta">
+            <li><span id="fakao-count">—</span> 题</li>
+            <li>180 分钟</li>
+            <li>单选 / 多选 / 不定项</li>
+          </ul>
+          <button class="btn btn-primary btn-mode" data-mode="fakao">进入考试</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模式介绍页 -->
+  <div id="intro-screen" class="screen">
+    <div class="home-card">
+      <div class="home-header">
+        <div class="logo" id="intro-logo">📚</div>
+        <h1 id="intro-title">英语单词考试</h1>
+        <p class="subtitle" id="intro-subtitle"></p>
+      </div>
+      <div class="home-info" id="intro-info"></div>
+      <div class="home-rules">
+        <h3>考试须知</h3>
+        <ul id="intro-rules"></ul>
+      </div>
+      <div class="intro-actions">
+        <button class="btn btn-outline" id="back-mode-btn">返回选择</button>
+        <button class="btn btn-primary btn-lg" id="start-btn">开始答题</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 答题页 -->
+  <div id="exam-screen" class="screen">
+    <header class="exam-header">
+      <div class="exam-title">
+        <span class="exam-badge" id="exam-badge">客观题</span>
+        <span id="exam-subtitle">卷一</span>
+      </div>
+      <div class="exam-controls">
+        <div class="timer" id="timer">
+          <span class="timer-icon">⏱</span>
+          <span id="timer-text">03:00:00</span>
+        </div>
+        <button class="btn btn-outline" id="mark-btn">标记本题</button>
+        <button class="btn btn-danger" id="submit-btn">交卷</button>
+      </div>
+    </header>
+
+    <div class="exam-body">
+      <aside class="question-nav">
+        <div class="nav-header">
+          <h3>答题卡</h3>
+          <div class="nav-legend">
+            <span class="legend-item"><i class="dot answered"></i>已答</span>
+            <span class="legend-item"><i class="dot current"></i>当前</span>
+            <span class="legend-item"><i class="dot marked"></i>标记</span>
+          </div>
+        </div>
+        <div class="nav-sections" id="nav-sections"></div>
+        <div class="nav-stats">
+          <span>已答 <strong id="answered-count">0</strong></span>
+          <span>未答 <strong id="unanswered-count">0</strong></span>
+          <span>标记 <strong id="marked-count">0</strong></span>
+        </div>
+      </aside>
+
+      <main class="question-area">
+        <div class="question-meta">
+          <span class="question-type" id="question-type"></span>
+          <span class="question-number" id="question-number"></span>
+        </div>
+        <div class="question-stem" id="question-stem"></div>
+        <div class="question-options" id="question-options"></div>
+        <div class="question-nav-btns">
+          <button class="btn btn-outline" id="prev-btn">← 上一题</button>
+          <button class="btn btn-primary" id="next-btn">下一题 →</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 结果页 -->
+  <div id="result-screen" class="screen">
+    <div class="result-card">
+      <div class="result-header">
+        <div class="result-icon" id="result-icon">📋</div>
+        <h2>考试结束</h2>
+        <p class="result-subtitle" id="result-subtitle"></p>
+      </div>
+      <div class="score-panel">
+        <div class="score-circle">
+          <span class="score-value" id="score-value">0</span>
+          <span class="score-label">得分</span>
+        </div>
+        <div class="score-details">
+          <div class="score-row">
+            <span>总题数</span>
+            <strong id="result-total">0</strong>
+          </div>
+          <div class="score-row">
+            <span>答对</span>
+            <strong class="text-success" id="result-correct">0</strong>
+          </div>
+          <div class="score-row">
+            <span>答错</span>
+            <strong class="text-danger" id="result-wrong">0</strong>
+          </div>
+          <div class="score-row">
+            <span>未答</span>
+            <strong class="text-muted" id="result-unanswered">0</strong>
+          </div>
+          <div class="score-row">
+            <span>用时</span>
+            <strong id="result-time">—</strong>
+          </div>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="review-btn">查看解析</button>
+        <button class="btn btn-outline" id="restart-btn">重新考试</button>
+        <button class="btn btn-outline" id="home-btn">返回首页</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 解析页 -->
+  <div id="review-screen" class="screen">
+    <header class="review-header">
+      <h2>试题解析</h2>
+      <div class="review-filter">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="wrong">仅错题</button>
+        <button class="filter-btn" data-filter="unanswered">未作答</button>
+      </div>
+      <button class="btn btn-outline" id="back-result-btn">返回成绩</button>
+    </header>
+    <div class="review-list" id="review-list"></div>
+  </div>
+
+  <!-- 交卷确认弹窗 -->
+  <div class="modal" id="submit-modal">
+    <div class="modal-content">
+      <h3>确认交卷？</h3>
+      <p id="submit-modal-text"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="cancel-submit">继续答题</button>
+        <button class="btn btn-danger" id="confirm-submit">确认交卷</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="english-words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
